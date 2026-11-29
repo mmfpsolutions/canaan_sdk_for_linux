@@ -155,7 +155,7 @@ int main(void)
 #ifdef CAP_ACTIVATION
     ini_t      *act = ini_load(ACTIVATION);
     const char *a   = act ? ini_get(act, "dev_attr", "activation") : NULL;
-    CHECK(a && !strcmp(a, "0"), "activation.ini [dev_attr] activation is 0");
+    CHECK(a && !strcmp(a, "1"), "activation.ini [dev_attr] activation is 1 (personal build)");
     ini_free(act);
 #endif
     return tst_done();
