@@ -260,13 +260,13 @@ static void info_time_refresh(lv_event_t *event)
     if (!ti)
         return;
 
-    strftime(systime, sizeof(systime), "%I:%M:%S", ti);
+    strftime(systime, sizeof(systime), "%H:%M:%S", ti);
     lv_label_set_text(g_info.time_label, systime);
     lv_label_set_text(g_info.month_label, month_str[ti->tm_mon]);
     snprintf(mday, sizeof(mday), "%02d", ti->tm_mday);
     lv_label_set_text(g_info.day_label, mday);
     lv_label_set_text(g_info.week_label, week_str[ti->tm_wday]);
-    lv_label_set_text(g_info.ampm_label, ti->tm_hour < 12 ? "AM" : "PM");
+    lv_label_set_text(g_info.ampm_label, "");
 }
 
 static void refresh_timer_cb(lv_timer_t *timer)
