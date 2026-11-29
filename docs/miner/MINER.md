@@ -148,6 +148,9 @@ the gate waits for; a leg set in the high half and clear in the low half had not
   that is below it, and drops it on entering a mode that has still to age. estats `TarT` reports the
   temperature held; the mode's own target stays in the `ATA<mode>` tuple. `fantarget,get` answers
   `I`/118 `fantarget <degC> manual|auto`; it is a read and answers on `:4028`.
+- `Found Blocks` in `summary` and `lcd` counts the shares a pool accepted whose difficulty reached
+  the network difficulty of their job; `zero|all` resets it with the other counters. A block solved
+  by a share the pool rejected is not counted.
 - `ascset` logs each setting with its arguments, except `password`, `qr_auth`, `activate` and the
   settings a plugin declares secret (`MC_API_SETTER_SECRET`).
 - `time|set,t:<utc-epoch>,<tz>` sets timezone and clock once `mm_miner` has applied the zone, else
