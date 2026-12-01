@@ -1,5 +1,47 @@
 # Canaan SDK (canaan_sdk_for_linux)
 
+## About this branch (`nan1`)
+
+This is an unofficial, modified build of Canaan's SDK firmware for the Avalon Nano3s. It is not made,
+tested or supported by Canaan. The `main` branch of this fork is Canaan's code unchanged; the changes
+below exist only on `nan1`. Use it at your own risk: please do not report problems with it to Canaan.
+
+What `nan1` changes:
+
+| Change | Detail |
+|---|---|
+| Target temperature | New `fantarget` setting: the fan holds a temperature you choose, from 50 °C up to the work mode's own target (Low 80, Medium 85, High 90). Proposed to Canaan, not merged. |
+| Blocks found | The API reports the number of blocks found; upstream always reports 0. Proposed to Canaan, not merged. |
+| Ships activated | A freshly flashed unit skips the activation step. |
+| 24-hour clock | The LCD shows time as `HH:MM:SS` with no AM/PM. |
+| Pool user agent | The miner identifies itself to the pool as `Nano3s/A3197S`. |
+| Wallpaper screen | With no wallpaper uploaded, the wallpaper screen shows the MMFP Solutions logo. Replace `product/k230/miner/avalon-home/nano3s/files/lcd_img/screen_pic/logo_b.png` (240 × 240 PNG) with your own before building. |
+
+Set the target temperature over the REST API (see [Upgrade](#upgrade) for the token), with a number or
+`auto`; it is not kept across a reboot:
+
+```sh
+curl -sk -X POST https://<miner_ip>:8443/api/v1/fan -H "Token: <token>" \
+  -H 'Content-Type: application/json' -d '{"command":"fantarget","parameter":"set,85"}'
+```
+
+Before you flash:
+
+- **Build this branch, not `main`:** clone this fork and run `git checkout nan1` before
+  `./build.sh setup`.
+- **The first install is a flash, and it erases the unit's calibration.** Each work mode calibrates
+  again the first time it runs, about an hour per mode, and the work mode cannot be changed while that
+  runs. Going back to factory firmware is another flash and another calibration.
+- **Later versions install in place.** Once a unit runs this firmware, upload the new `.aup` as
+  described under [Upgrade](#upgrade); calibration, pools and settings are kept.
+- **This is a debug build signed with a published key.** Anyone who has the web password can install
+  firmware on the unit, and that password starts as `admin`. Change it, and keep the miner on a
+  trusted network.
+
+The rest of this file is Canaan's README.
+
+---
+
 Canaan SDK (canaan_sdk_for_linux) is a Yocto/OpenEmbedded SDK that builds the Linux firmware of the
 Avalon Miners on the Canaan K230 RISC-V SoC. It holds the Canaan Yocto layers with the K230 patches,
 U-Boot, OpenSBI and Linux as Git submodules, the miner applications and the host-side tests.
